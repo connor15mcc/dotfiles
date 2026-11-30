@@ -16,6 +16,10 @@ bind --mode insert ctrl-p up-or-search
 # launch vim with buffer from normal mode
 bind V edit_command_buffer
 bind v,v edit_command_buffer
+bind --mode insert ctrl-f pick_dir
+bind --mode insert ctrl-g pick_jj_change
+bind --mode default ctrl-f pick_dir
+bind --mode default ctrl-g pick_jj_change
 # substitute last command with `!!`
 bind --mode insert !,! bang_bang
 
