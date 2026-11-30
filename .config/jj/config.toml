@@ -6,7 +6,7 @@ email = "connor15mcc@gmail.com"
 default-command = ["log", "-r", "focused()"]
 pager = "delta"
 diff-formatter = ":git"
-editor = "nvim"
+editor = ["sh", "/Users/connormccarthy/.config/jj/editor"]
 log-word-wrap = true
 
 [snapshot]
