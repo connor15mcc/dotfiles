@@ -1,7 +1,7 @@
 function pick_dir
     set -l line (begin
             zoxide query --list --score
-            fd --type d --max-depth 1 --absolute-path . $HOME/src | string trim --right --chars / | string replace -r -- '^' '- '
+            fd --type d --max-depth 1 --absolute-path . $HOME | string trim --right --chars / | string replace -r -- '^' '- '
         end | awk '{
                 score = $1
                 path = $0
