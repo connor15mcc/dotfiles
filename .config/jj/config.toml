@@ -6,7 +6,7 @@ email = "connor15mcc@gmail.com"
 default-command = ["log", "-r", "focused()"]
 pager = "delta"
 diff-formatter = ":git"
-editor = ["sh", "/Users/connormccarthy/.config/jj/editor"]
+editor = ["sh", "-c", 'exec sh "${XDG_CONFIG_HOME:-$HOME/.config}/jj/editor" "$@"', "jj-editor"]
 log-word-wrap = true
 
 [snapshot]
