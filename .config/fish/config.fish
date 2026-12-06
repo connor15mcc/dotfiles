@@ -23,13 +23,6 @@ bind --mode default ctrl-g pick_jj_change
 # substitute last command with `!!`
 bind --mode insert !,! bang_bang
 
-# ssh-agent (I'm sure there's a better way but)
-if not pgrep ssh-agent | string collect >/dev/null
-  eval (ssh-agent -c)
-  set -Ux SSH_AGENT_PID $SSH_AGENT_PID
-  set -Ux SSH_AUTH_SOCK $SSH_AUTH_SOCK
-end
-
 set -gx ZELLIJ_SOCKET_DIR $HOME/.local/state/zellij
 mkdir -p $ZELLIJ_SOCKET_DIR
 

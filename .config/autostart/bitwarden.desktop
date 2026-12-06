@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Bitwarden
+Comment=Start Bitwarden SSH agent
+Exec=flatpak run --env=DISPLAY_MODE=WAYLAND --command=bitwarden.sh com.bitwarden.desktop --autostart
+Terminal=false
+X-GNOME-Autostart-enabled=true
