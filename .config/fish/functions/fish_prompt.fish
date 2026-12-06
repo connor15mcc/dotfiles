@@ -13,10 +13,12 @@ function fish_prompt --description 'Write out the prompt'
         set suffix '#'
     end
 
-    # use `prompt_login` iff SSH
+    # use `prompt_login` iff SSH or a container, otherwise just the basic prompt
     set -l login_prompt ''
-    if set -q SSH_TTY
-      set login_prompt $(prompt_login)' '
+    if set -q container
+        set login_prompt (id -un)'@'(prompt_container)' '
+    else if set -q SSH_TTY
+        set login_prompt (prompt_login)' '
     end
 
     # Write pipestatus
