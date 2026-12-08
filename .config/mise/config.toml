@@ -36,6 +36,7 @@ zoxide = "latest"
 "aqua:fish-shell/fish-shell" = "latest"
 "cargo:https://github.com/connor15mcc/jj-vine" = "latest"
 tools = { version = "latest", postinstall = '$MISE_TOOL_INSTALL_PATH/tools install' }
+"github:baptiste0928/jj-mesh" = "latest"
 
 [tool_alias]
 tools = "github:connor15mcc/tools"

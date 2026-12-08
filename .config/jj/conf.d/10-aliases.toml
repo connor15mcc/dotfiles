@@ -36,6 +36,10 @@ definition = ["util", "exec", "--", "jj-iso"]
 doc = "Open or manage pull requests via jj-vine"
 definition = ["util", "exec", "--", "jj-vine"]
 
+[aliases.mesh]
+doc = "Peer-to-peer synchronization of jj repositories via jj-mesh"
+definition = ["util", "exec", "--", "jj-mesh"]
+
 [aliases.prek]
 doc = "Run prek (pre-commit) on recent (reachable) changes"
 # recent discussion in discord:
