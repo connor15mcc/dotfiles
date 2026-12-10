@@ -50,5 +50,8 @@ else:
     input_text = ' '.join(sys.argv[1:])
 
 for word in input_text.split():
-    letters = [NATO.get(char, char) for char in word.lower()]
+    letters = []
+    for char in word:
+        spoken = NATO.get(char.lower(), char)
+        letters.append(spoken.upper() if char.isupper() else spoken.lower())
     print(' '.join(letters))
