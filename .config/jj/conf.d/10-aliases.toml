@@ -41,25 +41,41 @@ doc = "Peer-to-peer synchronization of jj repositories via jj-mesh"
 definition = ["util", "exec", "--", "jj-mesh"]
 
 [aliases.prek]
-doc = "Run prek (pre-commit) on recent (reachable) changes"
+doc = "Run prek on each non-empty change in a revset (default: revsets.run). Extra args go to jj run."
 # recent discussion in discord:
 # https://discord.com/channels/968932220549103686/968932220549103689/1523207332094415019
+# The trailing "jj-prek" is $0 of the script, so user args start at $1.
 definition = [
-  "util",
-  "exec",
-  "--",
-  "jj",
-  "run",
-  "--jobs",
-  "4",      # arbitrarily chosen...
-  "--",
-  "bash",
-  "-c",
-  # `$JJ_COMMIT_ID` is set for us via `jj run`. `path` renders repo-root-relative
-  # paths, which is what prek expects.
+  "util", "exec", "--", "bash", "-c",
   '''
-  prek run --files $(jj diff -T 'path ++ "\n"' -r "$JJ_COMMIT_ID")
+  # 4 is arbitrarily chosen.
+  jobs=4
+  # prek runs one hook per CPU core by default, so each job gets a share of the cores.
+  # prek 0.3.x reads PREK_MAX_CONCURRENCY. Newer prek reads the other two.
+  per=$(( $(getconf _NPROCESSORS_ONLN) / jobs )); (( per < 1 )) && per=1
+  export PREK_MAX_CONCURRENCY=$per PREK_CONCURRENT_HOOKS=$per PREK_CONCURRENT_BATCHES=$per
+  # Revision args are pulled out so that empty() can be removed from them.
+  revs=() rest=()
+  while (( $# )); do
+    case $1 in
+      -r|--revision|--revisions) revs+=("($2)"); shift 2 ;;
+      --revision=*|--revisions=*) revs+=("(${1#*=})"); shift ;;
+      -r*) revs+=("(${1#-r})"); shift ;;
+      *) rest+=("$1"); shift ;;
+    esac
+  done
+  (( ${#revs[@]} )) || revs=("($(jj config get revsets.run))")
+  revset=$(IFS='|'; echo "${revs[*]}")
+  # jj run holds back job output until the job ends. Fd 3 is the real stderr, for live progress lines.
+  # $JJ_COMMIT_ID comes from jj run. `path` renders repo-root-relative paths, which is what prek
+  # expects, so --root runs each job from the repo root. Deleted files are not passed to prek.
+  exec 3>&2
+  exec jj run --root --jobs "$jobs" -r "($revset) ~ empty()" ${rest[@]+"${rest[@]}"} -- bash -c '
+    jj --ignore-working-copy log --no-graph -r "$JJ_COMMIT_ID" -T '\''"Running prek on " ++ change_id.shortest(8) ++ ": " ++ coalesce(description.first_line(), "(no description set)") ++ "\n"'\'' >&3
+    jj --ignore-working-copy diff -r "$JJ_COMMIT_ID" -T '\''if(status != "removed", path ++ "\0")'\'' | xargs -0 prek run --files
+  '
   ''',
+  "jj-prek",
 ]
 
 [aliases.plan]
