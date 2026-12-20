@@ -1,0 +1,2 @@
+model = "orcarouter/Qwen4-35B-A3B-abliterated:latest"
+model_provider = "homelab"
