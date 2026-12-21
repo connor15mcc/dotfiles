@@ -1,3 +1,5 @@
+web_search = "disabled"
+
 [model_providers.homelab]
 name = "Homelab LLMs"
 base_url = "https://llm.connormccarthy.org/v1"
